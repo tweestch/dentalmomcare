@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Dental Mom Care | Kesehatan Gigi & Gusi Ibu Hamil</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #f5efe6;
+            color: #4a3b2c;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        h1, h2, h3, .logo {
+            font-family: 'Playfair Display', serif;
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #e8ddce;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #c9a87b;
+            border-radius: 10px;
+        }
+
+        .navbar {
+            background: #f5ede2;
+            padding: 1rem 2rem;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 20px rgba(90, 60, 30, 0.08);
+            border-bottom: 2px solid #e2d4c2;
+        }
+        .logo {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: #8b691b;
+        }
+        .logo span {
+            color: #b47c44;
+        }
+        .nav-links {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+        .nav-links button {
+            background: none;
+            border: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: #5e4b34;
+            cursor: pointer;
+            padding: 0.5rem 1rem;
+            transition: 0.3s;
+            border-radius: 40px;
+            font-family: 'Poppins', sans-serif;
+        }
+        .nav-links button i {
+            margin-right: 6px;
+        }
+        .nav-links button:hover {
+            background: #e8d9ca;
+            color: #8b5e2e;
+        }
+        .nav-links button.active {
+            background: #dcc9b2;
+            color: #5a3a1a;
+        }
+
+        .container {
+            max-width: 1300px;
+            margin: 2rem auto;
+            padding: 0 1.5rem;
+        }
+        .page {
+            display: none;
+            animation: fadeIn 0.4s ease;
+        }
+        .active-page {
+            display: block;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(15px);}
+            to { opacity: 1; transform: translateY(0);}
+        }
+
+        .card {
+            background: #fffef7;
+            border-radius: 28px;
+            padding: 2rem;
+            margin-bottom: 1.8rem;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.03);
+            border: 1px solid #efe2d0;
+        }
+        h2 {
+            font-size: 1.9rem;
+            color: #8b691b;
+            margin-bottom: 1.2rem;
+            border-left: 5px solid #dbb87c;
+            padding-left: 1rem;
+        }
+        h2 i {
+            margin-right: 10px;
+            color: #c9a87b;
+        }
+        h3 {
+            font-size: 1.3rem;
+            margin: 1rem 0 0.8rem;
+            color: #a57348;
+        }
+        .btn {
+            background: #dbb87c;
+            border: none;
+            padding: 0.7rem 1.6rem;
+            border-radius: 50px;
+            font-weight: 600;
+            color: #3a2a1c;
+            cursor: pointer;
+            transition: 0.25s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.9rem;
+        }
+        .btn-outline {
+            background: transparent;
+            border: 1.5px solid #dbb87c;
+            color: #a57348;
+        }
+        .btn-outline:hover {
+            background: #dbb87c;
+            color: #3a2a1c;
+        }
+        .btn:hover {
+            background: #c9a162;
+            transform: translateY(-2px);
+        }
+
+        .edu-tabs {
+            display: flex;
+            gap: 0.7rem;
+            flex-wrap: wrap;
+            margin-bottom: 1.5rem;
+        }
+        .tab-btn {
+            background: #f3ede5;
+            border: none;
+            padding: 0.6rem 1.3rem;
+            border-radius: 50px;
+            font-weight: 500;
+            cursor: pointer;
+            font-family: 'Poppins', sans-serif;
+            color: #6b4c2c;
+        }
+        .tab-btn.active-tab {
+            background: #dbb87c;
+            color: #2d241a;
+        }
+        .edu-content {
+            background: #fefaf4;
+            border-radius: 24px;
+            padding: 1.5rem;
+            border-left: 4px solid #e2c7a3;
+        }
+        .video-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            margin-top: 1rem;
+        }
+        .video-card {
+            background: white;
+            border-radius: 20px;
+            padding: 1rem;
+            flex: 1 1 180px;
+            text-align: center;
+            border: 1px solid #e9ddce;
+        }
+        .video-card i {
+            font-size: 2.5rem;
+            color: #c9a87b;
+        }
+
+        .risk-question {
+            margin-bottom: 1.2rem;
+            padding: 0.8rem;
+            background: #fffbf5;
+            border-radius: 20px;
+        }
+        .risk-options {
+            display: flex;
+            gap: 1.5rem;
+            margin-top: 0.5rem;
+            flex-wrap: wrap;
+        }
+        .risk-options label {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            cursor: pointer;
+        }
+        .result-risk {
+            background: #f5efe6;
+            padding: 1.5rem;
+            border-radius: 24px;
+            margin-top: 1.5rem;
+            border-left: 6px solid #c9a87b;
+        }
+
+        .calendar-inputs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            align-items: flex-end;
+        }
+        .input-group {
+            flex: 1;
+            min-width: 180px;
+        }
+        .input-group label {
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            display: block;
+            color: #8b691b;
+        }
+        input, select {
+            padding: 0.7rem 1rem;
+            border-radius: 40px;
+            border: 1px solid #e2cfb5;
+            background: #fffefa;
+            width: 100%;
+            font-family: 'Poppins', sans-serif;
+        }
+        .checklist {
+            margin-top: 1.8rem;
+        }
+        .check-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin: 12px 0;
+            background: #fef9f2;
+            padding: 0.7rem 1rem;
+            border-radius: 60px;
+        }
+        .check-item input {
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+        }
+        .reminder-text {
+            margin-top: 1rem;
+            background: #f3ecdf;
+            padding: 0.8rem 1rem;
+            border-radius: 20px;
+        }
+
+        .forum-posts {
+            background: #fffbf2;
+            border-radius: 24px;
+            padding: 1rem;
+            max-height: 320px;
+            overflow-y: auto;
+        }
+        .post-item {
+            background: white;
+            border-radius: 18px;
+            padding: 0.9rem;
+            margin-bottom: 0.8rem;
+            border-left: 4px solid #dbb87c;
+        }
+        .post-author {
+            font-weight: 700;
+            color: #b47c44;
+            display: block;
+            margin-bottom: 5px;
+        }
+        .share-input {
+            display: flex;
+            gap: 10px;
+            margin-top: 1.2rem;
+            flex-wrap: wrap;
+        }
+        .share-input input {
+            flex: 1;
+            min-width: 140px;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 2rem;
+            padding: 1.5rem;
+            background: #f2e9de;
+            border-radius: 30px 30px 0 0;
+            font-size: 0.8rem;
+            color: #7a6233;
+        }
+
+        .floating-icon {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: #dbb87c;
+            border-radius: 50px;
+            padding: 10px 18px;
+            color: #3a2a1c;
+            font-weight: 600;
+            cursor: pointer;
+            z-index: 999;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+        .floating-icon:hover {
+            background: #c9a162;
+        }
+
+        @media (max-width: 720px) {
+            .navbar { flex-direction: column; gap: 0.8rem; padding: 1rem; }
+            .container { padding: 0 1rem; }
+            h2 { font-size: 1.5rem; }
+            .card { padding: 1.3rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="navbar">
+        <div class="logo">DENTAL<span>MOMCARE.ID</span></div>
+        <div class="nav-links">
+            <button data-page="beranda" class="nav-btn active"><i class="fas fa-leaf"></i> Beranda</button>
+            <button data-page="edukasi" class="nav-btn"><i class="fas fa-book-open"></i> Edukasi</button>
+            <button data-page="cekrisiko" class="nav-btn"><i class="fas fa-stethoscope"></i> Cek Risiko</button>
+            <button data-page="kalender" class="nav-btn"><i class="fas fa-calendar-alt"></i> Kalender</button>
+            <button data-page="komunitas" class="nav-btn"><i class="fas fa-users"></i> Komunitas</button>
+        </div>
+    </div>
+
+    <div class="container">
+        <!-- BERANDA -->
+        <div id="beranda" class="page active-page">
+            <div class="card">
+                <h2><i class="fas fa-seedling"></i> Kesehatan Gusi, Cermin Kesehatan Janin</h2>
+                <p style="font-size:1.05rem; line-height:1.6;">🌿 Perubahan hormonal saat hamil meningkatkan risiko radang gusi dan periodontitis. Penelitian menunjukkan bahwa periodontitis pada ibu hamil berkorelasi dengan <strong>kelahiran prematur, preeklamsia, dan berat badan lahir rendah (BBLR)</strong>. Menjaga kesehatan mulut adalah investasi emas untuk buah hati.</p>
+                <div style="background:#F7EFE2; border-radius:24px; margin-top:1.5rem; padding:1.2rem;">
+                    <i class="fas fa-hand-holding-heart" style="font-size:1.8rem; color:#b47c44;"></i>
+                    <p style="margin-top:8px;"><strong>🔬 Fakta Ilmiah:</strong> Ibu dengan periodontitis memiliki risiko 3-5 kali lebih tinggi mengalami persalinan prematur. Edukasi dini & perawatan rutin mampu menurunkan risiko secara signifikan.</p>
+                </div>
+                <div style="margin-top:1.8rem; display: flex; gap: 1rem; flex-wrap:wrap;">
+                    <button class="btn" id="btnKeEdukasiHome"><i class="fas fa-graduation-cap"></i> Jelajahi Edukasi</button>
+                    <button class="btn btn-outline" id="btnKeCekHome"><i class="fas fa-clipboard-list"></i> Cek Risiko Sekarang</button>
+                </div>
+            </div>
+            <div class="card">
+                <h3><i class="fas fa-baby-carriage"></i> Dampak Langsung ke Janin</h3>
+                <p>Bakteri periodontal dapat memasuki aliran darah dan memicu peradangan di plasenta → mengganggu nutrisi janin, memicu kontraksi dini. Rawat gusi = lindungi generasi penerus.</p>
+            </div>
+        </div>
+
+        <!-- EDUKASI -->
+        <div id="edukasi" class="page">
+            <div class="card">
+                <h2><i class="fas fa-feather-alt"></i> Pusat Edukasi Kesehatan Gigi Ibu Hamil</h2>
+                <div class="edu-tabs">
+                    <button class="tab-btn active-tab" data-edu="trimester1">🤰 Trimester 1</button>
+                    <button class="tab-btn" data-edu="trimester2">🌸 Trimester 2</button>
+                    <button class="tab-btn" data-edu="trimester3">🍂 Trimester 3</button>
+                    <button class="tab-btn" data-edu="mitos">📖 Mitos & Fakta</button>
+                    <button class="tab-btn" data-edu="video">🎬 Video Edukasi</button>
+                </div>
+                <div id="eduContent" class="edu-content"></div>
+                <div id="videoSection" class="video-grid" style="display:none;"></div>
+            </div>
+        </div>
+
+        <!-- CEK RISIKO -->
+        <div id="cekrisiko" class="page">
+            <div class="card">
+                <h2><i class="fas fa-hand-holding-medical"></i> Cek Risiko Kesehatan Gusi</h2>
+                <p>Jawab pertanyaan berikut untuk mengetahui tingkat risiko Anda.</p>
+                <div>
+                    <div class="risk-question">
+                        <label><strong>🩸 1. Apakah gusi Anda sering berdarah saat menyikat gigi?</strong></label>
+                        <div class="risk-options">
+                            <label><input type="radio" name="q1" value="1"> Ya, sering</label>
+                            <label><input type="radio" name="q1" value="0"> Kadang-kadang</label>
+                            <label><input type="radio" name="q1" value="0"> Tidak pernah</label>
+                        </div>
+                    </div>
+                    <div class="risk-question">
+                        <label><strong>😣 2. Apakah gusi tampak bengkak/kemerahan atau terasa nyeri?</strong></label>
+                        <div class="risk-options">
+                            <label><input type="radio" name="q2" value="1"> Ya, jelas</label>
+                            <label><input type="radio" name="q2" value="0"> Ringan/kadang</label>
+                            <label><input type="radio" name="q2" value="0"> Tidak</label>
+                        </div>
+                    </div>
+                    <div class="risk-question">
+                        <label><strong>⚠️ 3. Riwayat kelahiran prematur atau BBLR pada kehamilan sebelumnya?</strong></label>
+                        <div class="risk-options">
+                            <label><input type="radio" name="q3" value="2"> Ya, pernah</label>
+                            <label><input type="radio" name="q3" value="0"> Tidak / belum pernah hamil</label>
+                        </div>
+                    </div>
+                    <div class="risk-question">
+                        <label><strong>🚬 4. Apakah Anda merokok atau terpapar asap rokok aktif?</strong></label>
+                        <div class="risk-options">
+                            <label><input type="radio" name="q4" value="1"> Ya</label>
+                            <label><input type="radio" name="q4" value="0"> Tidak</label>
+                        </div>
+                    </div>
+                    <div class="risk-question">
+                        <label><strong>🦷 5. Seberapa rutin memeriksakan gigi ke dokter?</strong></label>
+                        <div class="risk-options">
+                            <label><input type="radio" name="q5" value="1"> Jarang / tidak pernah</label>
+                            <label><input type="radio" name="q5" value="0"> Setiap 6 bulan sekali</label>
+                        </div>
+                    </div>
+                    <button class="btn" id="hitungRisikoBtn"><i class="fas fa-chart-simple"></i> Analisis Risiko</button>
+                </div>
+                <div id="hasilRisiko" class="result-risk" style="display:none;"></div>
+            </div>
+        </div>
+
+        <!-- KALENDER & REMINDER -->
+        <div id="kalender" class="page">
+            <div class="card">
+                <h2><i class="fas fa-calendar-check"></i> Kalender Perawatan & Reminder</h2>
+                <div class="calendar-inputs">
+                    <div class="input-group">
+                        <label><i class="fas fa-calendar-alt"></i> Usia Kehamilan (minggu)</label>
+                        <input type="number" id="gestationalWeek" min="0" max="42" placeholder="Contoh: 24">
+                    </div>
+                    <div class="input-group">
+                        <label><i class="fas fa-bell"></i> Jam Pengingat Harian</label>
+                        <input type="time" id="reminderTime" value="09:00">
+                        <button class="btn" id="setReminderBtn" style="margin-top: 0.5rem; width:100%;"><i class="fas fa-save"></i> Aktifkan Notifikasi</button>
+                    </div>
+                </div>
+                <div class="checklist">
+                    <h3><i class="fas fa-check-circle"></i> Checklist Perawatan Harian</h3>
+                    <div class="check-item"><input type="checkbox" id="check1"> <label>✨ Sikat gigi 2x sehari dengan pasta gigi berfluoride</label></div>
+                    <div class="check-item"><input type="checkbox" id="check2"> <label>🧵 Bersihkan sela gigi dengan dental floss</label></div>
+                    <div class="check-item"><input type="checkbox" id="check3"> <label>💧 Berkumur air garam hangat setelah muntah</label></div>
+                    <div class="check-item"><input type="checkbox" id="check4"> <label>🥗 Konsumsi makanan kaya kalsium & vitamin C</label></div>
+                    <div class="check-item"><input type="checkbox" id="check5"> <label>🩺 Periksa kondisi gusi (bengkak/berdarah) secara mandiri</label></div>
+                    <button class="btn" id="saveChecklistBtn" style="margin-top: 1rem;"><i class="fas fa-check-double"></i> Simpan Progress Hari Ini</button>
+                    <div id="progressMessage" class="reminder-text"></div>
+                </div>
+                <div id="reminderStatus" class="reminder-text"><i class="fas fa-tree"></i> Atur pengingat untuk menjaga rutinitas perawatan gigi.</div>
+            </div>
+        </div>
+
+        <!-- KOMUNITAS -->
+        <div id="komunitas" class="page">
+            <div class="card">
+                <h2><i class="fas fa-comments"></i> Komunitas Dental Mom Care</h2>
+                <p>Berbagi cerita, tanya jawab, dan temukan dukungan dari para ibu hebat lainnya.</p>
+                <div id="forumPosts" class="forum-posts">
+                    <div class="post-item"><span class="post-author"><i class="fas fa-user-circle"></i> Aisyah (28 minggu):</span> Aku rutin scaling di trimester 2, alhamdulillah gusi sehat dan baby aktif! 💕</div>
+                    <div class="post-item"><span class="post-author"><i class="fas fa-user-circle"></i> Karina:</span> Mitos: hamil tidak boleh pakai obat kumur? faktanya boleh asal non-alkohol ya moms!</div>
+                    <div class="post-item"><span class="post-author"><i class="fas fa-user-circle"></i> Winda:</span> Sharing yuk, cara mengatasi mual pagi sebelum sikat gigi: pakai pasta rasa buah 🍓</div>
+                </div>
+                <div class="share-input">
+                    <input type="text" id="postName" placeholder="Nama panggilan">
+                    <input type="text" id="postContent" placeholder="Tulis pengalaman/pertanyaan Anda...">
+                    <button class="btn" id="addPostBtn"><i class="fas fa-paper-plane"></i> Bagikan</button>
+                </div>
+                <div style="margin-top: 1.5rem; background:#F5EDE1; border-radius: 24px; padding: 1.2rem;">
+                    <h3><i class="fab fa-instagram"></i> Terhubung di Media Sosial</h3>
+                    <p>Ikuti akun resmi kami untuk live edukasi & tips harian :</p>
+                    <div style="display: flex; gap: 1.2rem; margin-top: 0.8rem; flex-wrap:wrap;">
+                        <a href="#" style="color:#a57348; text-decoration:none;"><i class="fab fa-instagram"></i> @dentalmomcare</a>
+                        <a href="#" style="color:#a57348; text-decoration:none;"><i class="fab fa-facebook"></i> DentalMom Community</a>
+                        <a href="#" style="color:#a57348; text-decoration:none;"><i class="fab fa-tiktok"></i> @momgigisehat</a>
+                    </div>
+                    <p style="margin-top:0.8rem; background:#e8ddce; padding:0.5rem; border-radius:20px;"><i class="fas fa-hashtag"></i> #SehatGusiSehatJanin #DentalMomCare</p>
+                </div>
+            </div>
+        </div>
+        <footer>© 2025 DentalMomCare.id — Inspirasi dari studi Kumar et al. 2013. 🌸 Jaga gusi, lindungi si kecil.</footer>
+    </div>
+
+    <div class="floating-icon" id="scrollTopBtn">
+        <i class="fas fa-arrow-up"></i> Ke Atas
+    </div>
+
+    <script>
+        // ==================== NAVIGASI ====================
+        const pages = document.querySelectorAll('.page');
+        const navBtns = document.querySelectorAll('.nav-btn');
+        
+        function showPage(pageId) {
+            for(let i = 0; i < pages.length; i++) {
+                pages[i].classList.remove('active-page');
+            }
+            document.getElementById(pageId).classList.add('active-page');
+            for(let i = 0; i < navBtns.length; i++) {
+                navBtns[i].classList.remove('active');
+            }
+            const activeBtn = document.querySelector(`[data-page="${pageId}"]`);
+            if(activeBtn) activeBtn.classList.add('active');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+        
+        for(let i = 0; i < navBtns.length; i++) {
+            navBtns[i].addEventListener('click', function() {
+                showPage(this.dataset.page);
+            });
+        }
+        
+        const btnEdukasi = document.getElementById('btnKeEdukasiHome');
+        const btnCek = document.getElementById('btnKeCekHome');
+        if(btnEdukasi) btnEdukasi.addEventListener('click', function() { showPage('edukasi'); });
+        if(btnCek) btnCek.addEventListener('click', function() { showPage('cekrisiko'); });
+        
+        // ==================== EDUKASI ====================
+        const eduData = {
+            trimester1: "<h3><i class='fas fa-seedling'></i> Trimester 1 (0-13 minggu)</h3><p>🌿 Fase kritis pembentukan organ. Keluhan mual-muntah sering terjadi. Gunakan sikat gigi berbulu lembut, bilas dengan air putih setelah muntah. Konsultasikan dengan dokter gigi untuk pemeriksaan awal tanpa rontgen.</p><p>💡 Tips: Pilih pasta gigi dengan rasa ringan untuk mengurangi rasa mual.</p>",
+            trimester2: "<h3><i class='fas fa-fan'></i> Trimester 2 (14-27 minggu)</h3><p>🌟 Waktu terbaik perawatan gigi preventif. Lakukan scaling jika diperlukan, gusi lebih stabil. Rutin flossing dan pijat gusi dengan jari bersih. Pastikan asupan vitamin D & kalsium.</p><p>💡 Periode aman untuk prosedur gigi rutin.</p>",
+            trimester3: "<h3><i class='fas fa-baby-carriage'></i> Trimester 3 (28-40 minggu)</h3><p>🤰 Perhatikan pembengkakan gusi. Hindari prosedur panjang, tetap kontrol kebersihan. Gunakan obat kumur herbal yang aman. Edukasi menyusui dan perawatan mulut pasca melahirkan.</p>",
+            mitos: "<h3><i class='fas fa-lightbulb'></i> Mitos & Fakta</h3><p>❌ <strong>Mitos:</strong> Ibu hamil tidak boleh ke dokter gigi.<br>✅ <strong>Fakta:</strong> Pemeriksaan rutin aman dan justru dianjurkan, terutama di trimester 2.<br><br>❌ <strong>Mitos:</strong> Gusi berdarah karena kekurangan vitamin saja.<br>✅ <strong>Fakta:</strong> Bisa jadi tanda gingivitis yang perlu diatasi agar tidak menjadi periodontitis.<br><br>❌ <strong>Mitos:</strong> Sikat gigi saat hamil memicu mual lebih parah.<br>✅ <strong>Fakta:</strong> Gunakan sikat kecil dan pasta rasa buah, sambil duduk perlahan.</p>"
+        };
+        
+        const eduTabs = document.querySelectorAll('.tab-btn');
+        const eduContentDiv = document.getElementById('eduContent');
+        const videoSectionDiv = document.getElementById('videoSection');
+        
+        function setEduContent(key) {
+            if(key === 'video') {
+                eduContentDiv.style.display = 'none';
+                videoSectionDiv.style.display = 'flex';
+                videoSectionDiv.innerHTML = `
+                    <div class="video-card"><i class="fab fa-youtube"></i><h4>Panduan Sikat Gigi Ibu Hamil</h4><p style="font-size:12px;">Cara aman menyikat gigi saat hamil</p><a href="#" style="color:#b47c44; text-decoration:none;">Tonton →</a></div>
+                    <div class="video-card"><i class="fas fa-video"></i><h4>Periodontitis & Risiko Prematur</h4><p style="font-size:12px;">Penjelasan ilmiah</p><a href="#" style="color:#b47c44; text-decoration:none;">Putar →</a></div>
+                    <div class="video-card"><i class="fas fa-tooth"></i><h4>Nutrisi untuk Gusi Sehat</h4><p style="font-size:12px;">Makanan yang dianjurkan</p><a href="#" style="color:#b47c44; text-decoration:none;">Tonton →</a></div>
+                `;
+            } else {
+                eduContentDiv.style.display = 'block';
+                videoSectionDiv.style.display = 'none';
+                eduContentDiv.innerHTML = eduData[key];
+            }
+        }
+        
+        for(let i = 0; i < eduTabs.length; i++) {
+            eduTabs[i].addEventListener('click', function() {
+                for(let j = 0; j < eduTabs.length; j++) {
+                    eduTabs[j].classList.remove('active-tab');
+                }
+                this.classList.add('active-tab');
+                setEduContent(this.dataset.edu);
+            });
+        }
+        setEduContent('trimester1');
+        
+        // ==================== CEK RISIKO ====================
+        const hitungBtn = document.getElementById('hitungRisikoBtn');
+        hitungBtn.addEventListener('click', function() {
+            let total = 0;
+            const q1 = document.querySelector('input[name="q1"]:checked');
+            const q2 = document.querySelector('input[name="q2"]:checked');
+            const q3 = document.querySelector('input[name="q3"]:checked');
+            const q4 = document.querySelector('input[name="q4"]:checked');
+            const q5 = document.querySelector('input[name="q5"]:checked');
+            
+            if(q1) total += parseInt(q1.value);
+            if(q2) total += parseInt(q2.value);
+            if(q3) total += parseInt(q3.value);
+            if(q4) total += parseInt(q4.value);
+            if(q5) total += parseInt(q5.value);
+            
+            let level = '', rekomendasi = '', icon = '';
+            if(total <= 1) { 
+                level = 'Risiko Rendah'; 
+                rekomendasi = '✅ Pertahankan kebersihan gigi harian, kontrol rutin setiap 6 bulan, konsumsi makanan bergizi. Ibu dan janin sehat!'; 
+                icon = '🌿'; 
+            } else if(total <= 3) { 
+                level = 'Risiko Sedang'; 
+                rekomendasi = '⚠️ Perhatikan tanda perdarahan gusi. Segera konsultasi ke dokter gigi untuk pembersihan profesional. Perbanyak vitamin C. Risiko masih bisa dikendalikan.'; 
+                icon = '🌼'; 
+            } else { 
+                level = 'Risiko Tinggi'; 
+                rekomendasi = '❗ Segera periksakan ke dokter gigi dan kandungan. Perawatan periodontal intensif diperlukan untuk mencegah komplikasi kehamilan. Jangan tunda!'; 
+                icon = '⚠️'; 
+            }
+            
+            const hasilDiv = document.getElementById('hasilRisiko');
+            hasilDiv.style.display = 'block';
+            hasilDiv.innerHTML = '<strong><i class="fas fa-chart-line"></i> ' + icon + ' Tingkat Risiko: ' + level + '</strong><br><br>📋 Rekomendasi: ' + rekomendasi + '<br><br><i class="fas fa-heart" style="color:#b47c44;"></i> Tetap tenang, lakukan tindak lanjut dengan tenaga kesehatan.';
+        });
+        
+        // ==================== KALENDER & REMINDER ====================
+        let reminderInterval = null;
+        const setReminder = document.getElementById('setReminderBtn');
+        const reminderStatus = document.getElementById('reminderStatus');
+        
+        setReminder.addEventListener('click', function() {
+            const timeVal = document.getElementById('reminderTime').value;
+            const week = document.getElementById('gestationalWeek').value;
+            if(!week) {
+                alert('Masukkan usia kehamilan untuk rekomendasi personal.');
+                return;
+            }
+            if(reminderInterval) clearInterval(reminderInterval);
+            
+            const hour = parseInt(timeVal.split(':')[0]);
+            const minute = parseInt(timeVal.split(':')[1]);
+            
+            reminderStatus.innerHTML = '<i class="fas fa-bell"></i> ✅ Pengingat aktif setiap hari pukul ' + timeVal + ' (usia kehamilan ' + week + ' minggu).';
+            
+            reminderInterval = setInterval(function() {
+                const now = new Date();
+                const nowHour = now.getHours();
+                const nowMin = now.getMinutes();
+                if(nowHour === hour && nowMin === minute) {
+                    alert('⏰ Pengingat Dental Mom Care: Waktunya merawat gigi & gusi! Jangan lupa checklist harian.');
+                }
+            }, 60000);
+        });
+        
+        const saveChecklist = document.getElementById('saveChecklistBtn');
+        const progressMsg = document.getElementById('progressMessage');
+        
+        saveChecklist.addEventListener('click', function() {
+            const c1 = document.getElementById('check1').checked;
+            const c2 = document.getElementById('check2').checked;
+            const c3 = document.getElementById('check3').checked;
+            const c4 = document.getElementById('check4').checked;
+            const c5 = document.getElementById('check5').checked;
+            let done = 0;
+            if(c1) done++; if(c2) done++; if(c3) done++; if(c4) done++; if(c5) done++;
+            if(done === 5) {
+                progressMsg.innerHTML = '📝 Progress hari ini: ' + done + '/5 checklist selesai. 🎉 Luar biasa! Perawatan maksimal untuk si kecil ❤️';
+            } else {
+                progressMsg.innerHTML = '📝 Progress hari ini: ' + done + '/5 checklist selesai. ✨ Semangat! Terus lengkapi checklist untuk kesehatan optimal.';
+            }
+        });
+        
+        // ==================== KOMUNITAS ====================
+        const forumContainer = document.getElementById('forumPosts');
+        const addPostBtn = document.getElementById('addPostBtn');
+        
+        function escapeHtml(str) {
+            if(!str) return '';
+            return str.replace(/[&<>]/g, function(m) {
+                if(m === '&') return '&amp;';
+                if(m === '<') return '&lt;';
+                if(m === '>') return '&gt;';
+                return m;
+            });
+        }
+        
+        addPostBtn.addEventListener('click', function() {
+            let name = document.getElementById('postName').value.trim();
+            let content = document.getElementById('postContent').value.trim();
+            if(!content) {
+                alert('Tulis cerita atau pertanyaan dulu ya, Bunda!');
+                return;
+            }
+            if(name === '') name = 'Ibu Hebat';
+            const newPost = document.createElement('div');
+            newPost.className = 'post-item';
+            newPost.innerHTML = '<span class="post-author"><i class="fas fa-user-circle"></i> ' + escapeHtml(name) + ':</span> ' + escapeHtml(content);
+            forumContainer.insertBefore(newPost, forumContainer.firstChild);
+            document.getElementById('postContent').value = '';
+            document.getElementById('postName').value = '';
+        });
+        
+        // ==================== SCROLL TOP ====================
+        const scrollBtn = document.getElementById('scrollTopBtn');
+        scrollBtn.addEventListener('click', function() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+    </script>
+</body>
+</html>
